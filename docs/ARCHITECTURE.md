@@ -41,6 +41,7 @@ This only works if a screen is a **pure drawing**: same input and same time, sam
 | `npm install` | Once. Only builders need it. |
 | `npm run new-screen podium ranking` | Starts a screen |
 | `npm run check podium` | Tests one screen |
+| `npm run check -- --all` | Tests all screens, also in Safari's engine and Firefox |
 | `npm run gallery podium` | Makes `.cache/gallery.html` to look at |
 | `npm test` | Tests the story rules, in the player and in `finalise.py` |
 | `node tools/e2e.mjs` | Clicks through a finished story in three browsers |

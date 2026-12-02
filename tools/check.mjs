@@ -1,5 +1,6 @@
 // npm run check            all screens
 // npm run check podium     one screen
+// npm run check -- --all   also in Safari's engine and Firefox, where letters and emojis differ a bit in width
 import fs from "node:fs";
 import { spawnSync } from "node:child_process";
 import { at, openHarness, screenIds, writeRegistry } from "./lib.mjs";
@@ -45,11 +46,15 @@ for (const line of tsc.stdout.split("\n")) {
 
 // 3. The pictures.
 const { browser, page } = await openHarness();
+const others = [];
+if (process.argv.includes("--all")) for (const name of ["webkit", "firefox"]) others.push({ name, ...(await openHarness(name)) });
 for (const id of ids) {
   let ms = 0;
   if (good.includes(id)) {
     const r = await page.evaluate((id) => window.AW.check(id), id);
     report.get(id).push(...r.problems); ms = r.ms;
+    // Speed only counts in Chromium, so it is the same test everywhere.
+    for (const o of others) for (const p of (await o.page.evaluate((id) => window.AW.check(id), id)).problems) if (p.what !== "slow") report.get(id).push({ ...p, detail: `${p.detail} (${o.name})` });
   }
   const list = report.get(id);
   console.log(`${list.length ? "FAIL" : "ok  "}  ${id}${ms ? `  (${ms} ms per frame)` : ""}`);
@@ -57,7 +62,7 @@ for (const id of ids) {
   for (const p of list) { const k = p.what + p.detail; if (!seen.has(k)) console.log(`      ${p.what}: ${p.detail}`); seen.add(k); }
   if (list.length) failed++;
 }
-await browser.close();
+for (const b of [browser, ...others.map((o) => o.browser)]) await b.close();
 await writeRegistry().catch(() => {});
 console.log(failed ? `\n${failed} with problems.` : "\nAll good.");
 process.exit(failed ? 1 : 0);

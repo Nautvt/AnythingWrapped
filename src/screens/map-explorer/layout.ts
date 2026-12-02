@@ -47,7 +47,7 @@ export function prepareBottom(kit: Kit, o: { top: number; number: string | null;
   const end = 1716, line = o.line ? kit.fit(o.line, { font: "body", size: o.legend ? 34 : 40, min: 28, maxW: 860, maxLines: 2 }) : null;
   let legend: Legend | null = null;
   if (o.legend) {
-    const cols = o.legend.length > 4 ? 2 : 1, rows = Math.ceil(o.legend.length / cols), w = cols === 2 ? 462 : 560, step = rows > 5 ? 56 : 62, x0 = cols === 2 ? 64 : 540 - w / 2;
+    const cols = o.legend.length > 4 ? 2 : 1, rows = Math.ceil(o.legend.length / cols), w = cols === 2 ? 478 : 560, step = rows > 5 ? 56 : 62, x0 = cols === 2 ? 48 : 540 - w / 2;
     // All rows in the same size: the biggest that fits everywhere.
     const row = (q: Pin, size: number) => { const value = q.value ? kit.fit(q.value, { font: "body", size: Math.min(34, size), min: 26, maxW: w * 0.42 }) : null; return { value, name: kit.fit(q.label, { font: "body", size, min: 26, maxW: w - 42 - 24 - (value ? value.w + 18 : 0) }) }; };
     const size = Math.min(...o.legend.map((q) => row(q, 36).name.size));

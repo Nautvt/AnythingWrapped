@@ -73,9 +73,10 @@ export async function harnessPage() {
   fs.writeFileSync(file, `<!doctype html><meta charset="utf-8"><script type="application/json" id="aw-fonts">${inline(fonts())}</script><script>${js.replace(/<\/script/g, "<\\/script")}</script>`);
   return "file://" + file;
 }
-export async function openHarness() {
-  const { chromium } = await import("playwright");
-  const url = await harnessPage(), browser = await chromium.launch(), page = await browser.newPage();
+/** Browser names: chromium, webkit (Safari) and firefox. */
+export async function openHarness(name = "chromium") {
+  const browsers = await import("playwright");
+  const url = await harnessPage(), browser = await browsers[name].launch(), page = await browser.newPage();
   page.on("pageerror", (e) => console.error("page error:", e.message));
   await page.goto(url);
   await page.evaluate(() => window.AW.ready());

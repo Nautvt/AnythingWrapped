@@ -36,7 +36,7 @@ Does the shape's sample not suit your screen? Add a `sample` to your screen, wit
 Make it do something when tapped, if it fits. `hits` says where, `f.since("id")` says how long ago. At least 110 x 110. The outer 12% left and right always turns the page.
 
 ## Done means
-- `npm run check <name>` passes.
+- `npm run check <name> -- --all` passes. Letters and emojis are not equally wide in every browser.
 - You looked at `npm run gallery <name>` yourself: normal, longest, one long word, shortest, accents. All look designed, not just "not broken".
 - It doesn't look like an existing screen with other words.
 
