@@ -1,0 +1,879 @@
+{
+ "version": 1,
+ "music": [
+  "year-end-numbers"
+ ],
+ "shapes": {
+  "cover": {
+   "about": "The opening. Always first.",
+   "fields": {
+    "title": {
+     "kind": "text",
+     "max": 24,
+     "about": "The name of the story, like YOUR 2026 WRAPPED"
+    },
+    "subtitle": {
+     "kind": "text",
+     "max": 64,
+     "about": "One warm line under the title",
+     "optional": true
+    },
+    "stamp": {
+     "kind": "text",
+     "max": 6,
+     "about": "A very short word that flies around, like the year"
+    },
+    "button": {
+     "kind": "text",
+     "max": 14,
+     "about": "Start button, like LET'S GO"
+    }
+   },
+   "screens": [
+    "cover-ribbon"
+   ]
+  },
+  "number": {
+   "about": "One big number. For a total, use a scale screen: that one compares it.",
+   "fields": {
+    "intro": {
+     "kind": "text",
+     "max": 32,
+     "about": "Leads up to the number: THIS YEAR YOU CLOCKED"
+    },
+    "value": {
+     "kind": "number",
+     "about": "The number itself"
+    },
+    "unit": {
+     "kind": "text",
+     "max": 14,
+     "about": "What it counts: HOURS"
+    },
+    "line": {
+     "kind": "text",
+     "max": 90,
+     "about": "A fun line that puts it in perspective",
+     "optional": true
+    },
+    "ticker": {
+     "kind": "text",
+     "max": 36,
+     "about": "Short text on the moving tape",
+     "optional": true
+    }
+   },
+   "screens": [
+    "number-odometer",
+    "number-slinky"
+   ]
+  },
+  "ranking": {
+   "about": "A top 3 to 5.",
+   "fields": {
+    "title": {
+     "kind": "text",
+     "max": 16,
+     "about": "Like YOUR TOP ARTISTS"
+    },
+    "subtitle": {
+     "kind": "text",
+     "max": 32,
+     "about": "What it is ranked by",
+     "optional": true
+    },
+    "badge": {
+     "kind": "text",
+     "max": 8,
+     "about": "Very short label that flies around: TOP 5"
+    },
+    "items": {
+     "kind": "list",
+     "min": 3,
+     "max": 5,
+     "of": {
+      "label": {
+       "kind": "name",
+       "max": 22,
+       "about": "Name"
+      },
+      "value": {
+       "kind": "number",
+       "about": "The number it is ranked by, biggest first"
+      },
+      "note": {
+       "kind": "text",
+       "max": 20,
+       "about": "Extra detail",
+       "optional": true
+      }
+     },
+     "about": "Best first"
+    },
+    "unit": {
+     "kind": "text",
+     "max": 14,
+     "about": "What the numbers count: plays"
+    }
+   },
+   "screens": [
+    "ranking-bars",
+    "top-list-tunnel"
+   ]
+  },
+  "series": {
+   "about": "A value over time, with one peak.",
+   "fields": {
+    "intro": {
+     "kind": "text",
+     "max": 32,
+     "about": "Like YOUR PEAK MONTH WAS"
+    },
+    "highlight": {
+     "kind": "name",
+     "max": 12,
+     "about": "The peak in words: MARCH"
+    },
+    "line": {
+     "kind": "text",
+     "max": 90,
+     "about": "A fun line about the peak",
+     "optional": true
+    },
+    "labels": {
+     "kind": "names",
+     "min": 4,
+     "max": 60,
+     "each": 4,
+     "about": "Short label per point: J F M"
+    },
+    "values": {
+     "kind": "numbers",
+     "min": 4,
+     "max": 60,
+     "about": "One value per label"
+    },
+    "unit": {
+     "kind": "text",
+     "max": 14,
+     "about": "What the values count"
+    }
+   },
+   "screens": [
+    "series-bars",
+    "series-line"
+   ]
+  },
+  "clock": {
+   "about": "When it happens: hours of the day or days of the week.",
+   "fields": {
+    "intro": {
+     "kind": "text",
+     "max": 32,
+     "about": "Like YOUR MAGIC HOUR"
+    },
+    "highlight": {
+     "kind": "name",
+     "max": 12,
+     "about": "The peak in words: 11 PM"
+    },
+    "line": {
+     "kind": "text",
+     "max": 90,
+     "about": "A fun line about the habit",
+     "optional": true
+    },
+    "per": {
+     "kind": "choice",
+     "options": [
+      "hour",
+      "weekday"
+     ],
+     "about": "24 values for hour, 7 for weekday (Monday first)"
+    },
+    "values": {
+     "kind": "numbers",
+     "min": 7,
+     "max": 24,
+     "about": "24 or 7 values"
+    },
+    "unit": {
+     "kind": "text",
+     "max": 14,
+     "about": "What the values count"
+    }
+   },
+   "screens": []
+  },
+  "calendar": {
+   "about": "Every day of the year, with a streak or a best day.",
+   "fields": {
+    "intro": {
+     "kind": "text",
+     "max": 32,
+     "about": "Like YOUR LONGEST STREAK"
+    },
+    "value": {
+     "kind": "number",
+     "about": "The streak or the count of days"
+    },
+    "unit": {
+     "kind": "text",
+     "max": 12,
+     "about": "Usually DAYS"
+    },
+    "line": {
+     "kind": "text",
+     "max": 90,
+     "about": "A fun line about it",
+     "optional": true
+    },
+    "days": {
+     "kind": "numbers",
+     "min": 28,
+     "max": 366,
+     "about": "One value per day, first day of the period first"
+    },
+    "streakStart": {
+     "kind": "number",
+     "about": "Position of the first streak day, counting from zero",
+     "optional": true
+    }
+   },
+   "screens": []
+  },
+  "share": {
+   "about": "How a whole splits into 2 to 6 parts.",
+   "fields": {
+    "title": {
+     "kind": "text",
+     "max": 24,
+     "about": "Like WHERE IT WENT"
+    },
+    "line": {
+     "kind": "text",
+     "max": 90,
+     "about": "A fun line about the split",
+     "optional": true
+    },
+    "parts": {
+     "kind": "list",
+     "min": 2,
+     "max": 6,
+     "of": {
+      "label": {
+       "kind": "name",
+       "max": 16,
+       "about": "Name"
+      },
+      "value": {
+       "kind": "number",
+       "about": "Its share of the whole, from 0 to 1"
+      }
+     },
+     "about": "Biggest first, together 1"
+    }
+   },
+   "screens": [
+    "share-donut"
+   ]
+  },
+  "comparison": {
+   "about": "Two things against each other: then and now, this and that.",
+   "fields": {
+    "title": {
+     "kind": "text",
+     "max": 24,
+     "about": "Like THEN VERSUS NOW"
+    },
+    "leftLabel": {
+     "kind": "name",
+     "max": 18,
+     "about": "Left side"
+    },
+    "leftValue": {
+     "kind": "number",
+     "about": "Left number"
+    },
+    "rightLabel": {
+     "kind": "name",
+     "max": 18,
+     "about": "Right side"
+    },
+    "rightValue": {
+     "kind": "number",
+     "about": "Right number"
+    },
+    "unit": {
+     "kind": "text",
+     "max": 14,
+     "about": "What both count"
+    },
+    "verdict": {
+     "kind": "text",
+     "max": 60,
+     "about": "Who won, in a fun way"
+    }
+   },
+   "screens": [
+    "versus"
+   ]
+  },
+  "journey": {
+   "about": "A trip or a total distance, with stops.",
+   "fields": {
+    "intro": {
+     "kind": "text",
+     "max": 32,
+     "about": "Like YOU TRAVELLED"
+    },
+    "value": {
+     "kind": "number",
+     "about": "The distance"
+    },
+    "unit": {
+     "kind": "text",
+     "max": 12,
+     "about": "Usually KM"
+    },
+    "line": {
+     "kind": "text",
+     "max": 90,
+     "about": "A fun line about the distance",
+     "optional": true
+    },
+    "stops": {
+     "kind": "list",
+     "min": 2,
+     "max": 8,
+     "of": {
+      "label": {
+       "kind": "name",
+       "max": 16,
+       "about": "Place"
+      },
+      "value": {
+       "kind": "number",
+       "about": "A number for this stop",
+       "optional": true
+      }
+     },
+     "about": "In order"
+    }
+   },
+   "screens": []
+  },
+  "moment": {
+   "about": "One exceptional, personal thing.",
+   "fields": {
+    "intro": {
+     "kind": "text",
+     "max": 32,
+     "about": "Like THE NIGHT WE WON'T FORGET"
+    },
+    "title": {
+     "kind": "name",
+     "max": 28,
+     "about": "What it was"
+    },
+    "date": {
+     "kind": "name",
+     "max": 20,
+     "about": "When it was",
+     "optional": true
+    },
+    "value": {
+     "kind": "number",
+     "about": "A number that goes with it",
+     "optional": true
+    },
+    "unit": {
+     "kind": "text",
+     "max": 12,
+     "about": "What the number counts",
+     "optional": true
+    },
+    "line": {
+     "kind": "text",
+     "max": 90,
+     "about": "Why it is special"
+    }
+   },
+   "screens": [
+    "spotlight-ticket"
+   ]
+  },
+  "profile": {
+   "about": "A playful type for the person.",
+   "fields": {
+    "intro": {
+     "kind": "text",
+     "max": 32,
+     "about": "Like THIS MAKES YOU"
+    },
+    "title": {
+     "kind": "text",
+     "max": 20,
+     "about": "The type: THE NIGHT OWL"
+    },
+    "line": {
+     "kind": "text",
+     "max": 90,
+     "about": "Why"
+    },
+    "traits": {
+     "kind": "list",
+     "min": 2,
+     "max": 4,
+     "of": {
+      "label": {
+       "kind": "text",
+       "max": 18,
+       "about": "Trait"
+      },
+      "value": {
+       "kind": "number",
+       "about": "From 0 to 1"
+      }
+     },
+     "about": "Traits with a score from the data"
+    }
+   },
+   "screens": []
+  },
+  "quiz": {
+   "about": "The viewer guesses before the answer shows.",
+   "fields": {
+    "question": {
+     "kind": "text",
+     "max": 60,
+     "about": "The question"
+    },
+    "options": {
+     "kind": "list",
+     "min": 2,
+     "max": 4,
+     "of": {
+      "label": {
+       "kind": "name",
+       "max": 18,
+       "about": "An answer"
+      }
+     },
+     "about": "The choices"
+    },
+    "answer": {
+     "kind": "number",
+     "about": "Position of the right option, counting from zero"
+    },
+    "reveal": {
+     "kind": "text",
+     "max": 90,
+     "about": "What shows after the guess"
+    }
+   },
+   "screens": []
+  },
+  "finale": {
+   "about": "The closing poster people share. Always last.",
+   "fields": {
+    "title": {
+     "kind": "text",
+     "max": 16,
+     "about": "Like MY 2026"
+    },
+    "stats": {
+     "kind": "list",
+     "min": 2,
+     "max": 5,
+     "of": {
+      "label": {
+       "kind": "text",
+       "max": 18,
+       "about": "What it is"
+      },
+      "value": {
+       "kind": "name",
+       "max": 16,
+       "about": "The value in words, like {hours}"
+      }
+     },
+     "about": "The best facts again"
+    },
+    "line": {
+     "kind": "text",
+     "max": 60,
+     "about": "A goodbye line",
+     "optional": true
+    },
+    "tag": {
+     "kind": "name",
+     "max": 24,
+     "about": "A name or handle",
+     "optional": true
+    }
+   },
+   "screens": [
+    "share-poster"
+   ]
+  },
+  "scale": {
+   "about": "One big number, compared with something everyone knows. The screen finds what to compare it with, at any size: 8 million words is 10 Bibles, 384,000 km is a trip to the Moon.",
+   "fields": {
+    "intro": {
+     "kind": "text",
+     "max": 32,
+     "about": "Leads up to the number: THIS YEAR YOU TYPED"
+    },
+    "value": {
+     "kind": "number",
+     "about": "The number itself"
+    },
+    "unit": {
+     "kind": "text",
+     "max": 14,
+     "about": "What it counts, for the viewer: WORDS"
+    },
+    "measure": {
+     "kind": "choice",
+     "options": [
+      "seconds",
+      "minutes",
+      "hours",
+      "days",
+      "meters",
+      "kilometers",
+      "miles",
+      "feet",
+      "steps",
+      "meters high",
+      "feet high",
+      "euros",
+      "dollars",
+      "pounds",
+      "words",
+      "characters",
+      "pages",
+      "messages",
+      "things"
+     ],
+     "about": "What the value is measured in, so the screen can compare it. meters high is for climbing and stacking. things is for any other count"
+    },
+    "lead": {
+     "kind": "text",
+     "max": 28,
+     "about": "Starts the comparison: THAT IS AS MUCH AS. Leave it out in English and Dutch, the screen knows those",
+     "optional": true
+    },
+    "own": {
+     "kind": "name",
+     "max": 28,
+     "about": "Compare with this instead: YOUR RIDE TO WORK. Always use it in languages other than English and Dutch",
+     "optional": true
+    },
+    "ownSize": {
+     "kind": "number",
+     "about": "How big your own thing is, in the same measure. Goes with own",
+     "optional": true
+    }
+   },
+   "screens": [
+    "scale-count",
+    "scale-distance",
+    "scale-money",
+    "scale-text",
+    "scale-time"
+   ]
+  },
+  "map": {
+   "about": "A globe. It lights up an area (countries, continents, or a circle around a place), or draws the distance between points.",
+   "fields": {
+    "intro": {
+     "kind": "text",
+     "max": 32,
+     "about": "Like YOU TRAVELLED or YOUR YEAR IN"
+    },
+    "show": {
+     "kind": "choice",
+     "options": [
+      "area",
+      "route"
+     ],
+     "about": "area lights up every place. route draws a line from each place to the next"
+    },
+    "value": {
+     "kind": "number",
+     "about": "The big number. Leave it out: on a route the screen measures the distance, on an area it counts the places",
+     "optional": true
+    },
+    "unit": {
+     "kind": "text",
+     "max": 14,
+     "about": "What the number counts: KM or COUNTRIES",
+     "optional": true
+    },
+    "measure": {
+     "kind": "choice",
+     "options": [
+      "km",
+      "miles"
+     ],
+     "about": "For a distance the screen measures itself. Default km",
+     "optional": true
+    },
+    "line": {
+     "kind": "text",
+     "max": 90,
+     "about": "A fun line about it",
+     "optional": true
+    },
+    "places": {
+     "kind": "list",
+     "min": 1,
+     "max": 12,
+     "of": {
+      "label": {
+       "kind": "name",
+       "max": 18,
+       "about": "Name on the screen, in the viewer's language"
+      },
+      "place": {
+       "kind": "name",
+       "max": 40,
+       "about": "What the map should look for: a country, continent or city in English, like Netherlands, Europe or New York. Leave it out if the label is such a name",
+       "optional": true
+      },
+      "at": {
+       "kind": "name",
+       "max": 24,
+       "about": "Or the exact spot, latitude and longitude: 52.09,5.12",
+       "optional": true
+      },
+      "radius": {
+       "kind": "number",
+       "about": "Show a circle of this many km around the spot",
+       "optional": true
+      },
+      "value": {
+       "kind": "number",
+       "about": "A number for this place",
+       "optional": true
+      }
+     },
+     "about": "In order. A route needs at least two"
+    },
+    "outline": {
+     "kind": "numbers",
+     "min": 6,
+     "max": 600,
+     "about": "Your own line or area: latitude, longitude, latitude, longitude",
+     "optional": true
+    }
+   },
+   "screens": [
+    "map-explorer"
+   ]
+  }
+ },
+ "screens": [
+  {
+   "id": "cover-ribbon",
+   "shape": "cover",
+   "about": "Loud opening. Two ribbons of a short word, like the year, drift behind the title.",
+   "goodFor": [
+    "time",
+    "distance",
+    "money",
+    "count",
+    "messages"
+   ],
+   "seconds": 9.6
+  },
+  {
+   "id": "map-explorer",
+   "shape": "map",
+   "about": "A globe that turns and zooms in. It lights up countries, continents or a circle around a place, or draws a line between places and measures it. Tap to fly to every place.",
+   "goodFor": [
+    "distance",
+    "count"
+   ],
+   "seconds": 12.7
+  },
+  {
+   "id": "number-odometer",
+   "shape": "number",
+   "about": "One number on the rolling wheels of an odometer, under a dial with a needle that climbs. Tap the number and it rolls again.",
+   "goodFor": [
+    "time",
+    "distance",
+    "money",
+    "count",
+    "messages"
+   ],
+   "seconds": 11
+  },
+  {
+   "id": "number-slinky",
+   "shape": "number",
+   "about": "One hero number counts up with a swaying echo. Tap the number and it bends.",
+   "goodFor": [
+    "time",
+    "distance",
+    "money",
+    "count",
+    "messages"
+   ],
+   "seconds": 8.4
+  },
+  {
+   "id": "ranking-bars",
+   "shape": "ranking",
+   "about": "A top 3 to 5 as a race of bars. They overtake each other and finish in the right order. Tap a bar and it revs up.",
+   "goodFor": [
+    "time",
+    "distance",
+    "money",
+    "count",
+    "messages"
+   ],
+   "seconds": 10.2
+  },
+  {
+   "id": "scale-count",
+   "shape": "scale",
+   "about": "A number next to a stand of cards that do a stadium wave. It finds the comparison itself. Made for messages and any other thing you can count. Tap for another comparison.",
+   "goodFor": [
+    "count",
+    "messages"
+   ],
+   "seconds": 11.7
+  },
+  {
+   "id": "scale-distance",
+   "shape": "scale",
+   "about": "A number next to a winding road with stickers along it, or stairs when it is about height. It finds the comparison itself. Made for meters, kilometers, miles, feet and steps. Tap for another comparison.",
+   "goodFor": [
+    "distance"
+   ],
+   "seconds": 11.7
+  },
+  {
+   "id": "scale-money",
+   "shape": "scale",
+   "about": "A number next to a receipt that prints what the money could buy. It finds the comparison itself. Made for euros, dollars and pounds. Tap for another comparison.",
+   "goodFor": [
+    "money"
+   ],
+   "seconds": 11.7
+  },
+  {
+   "id": "scale-text",
+   "shape": "scale",
+   "about": "A number next to a swaying tower of books. It finds the comparison itself. Made for words, characters and pages. Tap for another comparison.",
+   "goodFor": [
+    "messages",
+    "count"
+   ],
+   "seconds": 11.7
+  },
+  {
+   "id": "scale-time",
+   "shape": "scale",
+   "about": "A number next to a ringing alarm clock with stickers going round it. It finds the comparison itself. Made for seconds, minutes, hours and days. Tap for another comparison.",
+   "goodFor": [
+    "time"
+   ],
+   "seconds": 11.7
+  },
+  {
+   "id": "series-bars",
+   "shape": "series",
+   "about": "A value over time as bars that snap up one by one. The peak stands out. Tap a bar to see its number.",
+   "goodFor": [
+    "time",
+    "distance",
+    "money",
+    "count",
+    "messages"
+   ],
+   "seconds": 9.6
+  },
+  {
+   "id": "series-line",
+   "shape": "series",
+   "about": "A value over time as one thick line with a swaying echo. The peak gets a burst. Tap the line: it vibrates like a string and shows that number.",
+   "goodFor": [
+    "time",
+    "distance",
+    "money",
+    "count",
+    "messages"
+   ],
+   "seconds": 10.6
+  },
+  {
+   "id": "share-donut",
+   "shape": "share",
+   "about": "A split as a big ring of 2 to 6 parts. The biggest part stands in the middle. Tap a part and it jumps out.",
+   "goodFor": [
+    "time",
+    "money",
+    "count",
+    "messages"
+   ],
+   "seconds": 11.4
+  },
+  {
+   "id": "share-poster",
+   "shape": "finale",
+   "about": "The closing poster: a comic page with the title on top and a colourful panel for every fact. Made to be saved and shared. Tap a panel and it pops.",
+   "goodFor": [
+    "time",
+    "distance",
+    "money",
+    "count",
+    "messages"
+   ],
+   "seconds": 12.3
+  },
+  {
+   "id": "spotlight-ticket",
+   "shape": "moment",
+   "about": "One special moment as a ticket where two spotlights cross, with a date and a number on the stub. Tap the ticket and the stub tears off.",
+   "goodFor": [
+    "time",
+    "distance",
+    "money",
+    "count",
+    "messages"
+   ],
+   "seconds": 12
+  },
+  {
+   "id": "top-list-tunnel",
+   "shape": "ranking",
+   "about": "A top 3 to 5 as cards that snap in over a tunnel of spinning labels. Tap a card and it jumps.",
+   "goodFor": [
+    "time",
+    "distance",
+    "money",
+    "count",
+    "messages"
+   ],
+   "seconds": 9.2
+  },
+  {
+   "id": "versus",
+   "shape": "comparison",
+   "about": "Two sides push against a band. Both numbers count up together, and the bigger one pushes the band away and wins. Tap a side and it pushes back.",
+   "goodFor": [
+    "time",
+    "distance",
+    "money",
+    "count",
+    "messages"
+   ],
+   "seconds": 11.3
+  }
+ ]
+}

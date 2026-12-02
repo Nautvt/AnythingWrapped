@@ -1,0 +1,78 @@
+// node tools/e2e.mjs: clicks through a finished wrapped.html in real browsers and saves a picture and a video.
+import fs from "node:fs";
+import { spawnSync } from "node:child_process";
+import { chromium, firefox, webkit } from "playwright";
+import { at } from "./lib.mjs";
+
+const py = process.platform === "win32" ? "python" : "python3", out = at(".cache/e2e");
+fs.mkdirSync(out, { recursive: true });
+const run = (f, dir) => { const r = spawnSync(py, [at("finalise.py"), f, "-o", dir, "--link"], { encoding: "utf8" }); if (r.status) throw new Error(r.stdout + r.stderr); return r.stdout; };
+const printed = run(at("examples/music/story.json"), out);
+const link = /#s=[\w-]+/.exec(printed)?.[0];
+const evil = JSON.parse(fs.readFileSync(at("examples/music/story.json"), "utf8"));
+evil.title = "</script><script>window.HACKED=1</script><img src=x onerror=window.HACKED=1>";
+evil.screens[2].data.items[0].label = "<b>${alert(1)}</b>";
+fs.writeFileSync(out + "/evil.json", JSON.stringify(evil));
+run(out + "/evil.json", out + "/evil");
+let bad = 0;
+const ok = (b, name, what) => { if (!b) bad++; console.log(`${b ? "ok  " : "FAIL"}  ${name}: ${what}`); };
+const probe = (f) => JSON.parse(spawnSync("ffprobe", ["-v", "error", "-show_entries", "stream=codec_type,codec_name,width,height,duration", "-of", "json", f], { encoding: "utf8" }).stdout || "{}").streams ?? [];
+
+for (const [name, type] of [["chromium", chromium], ["webkit", webkit], ["firefox", firefox]]) {
+  const b = await type.launch(), ctx = await b.newContext({ viewport: { width: 420, height: 747 }, acceptDownloads: true }), p = await ctx.newPage(), errors = [], net = [];
+  p.on("pageerror", (e) => errors.push(e.message));
+  p.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
+  p.on("request", (r) => { if (/^https?:/.test(r.url())) net.push(r.url()); });
+  // On some Macs the test WebKit puts clicks in the wrong place. Measure that on an empty page and correct for it.
+  await p.setContent("<body style='margin:0;height:100vh'></body>");
+  await p.evaluate(() => document.addEventListener("pointerdown", (e) => { window.got = [e.clientX, e.clientY]; }, true));
+  const got = async (x, y) => { await p.mouse.click(x, y); await p.waitForTimeout(150); return p.evaluate(() => window.got); };
+  const g0 = await got(0, 0), g1 = await got(400, 700), sx = (g1[0] - g0[0]) / 400, sy = (g1[1] - g0[1]) / 700;
+  const click = (x, y) => p.mouse.click((x - g0[0]) / sx, (y - g0[1]) / sy);
+  if (Math.abs(g0[0]) > 1 || Math.abs(g0[1]) > 1) console.log(`note  ${name}: this browser misplaces clicks, corrected`);
+  const press = async (what) => { const l = p.locator(what); await l.waitFor(); const r = await l.boundingBox(); await click(r.x + r.width / 2, r.y + r.height / 2); };
+  await p.goto("file://" + out + "/wrapped.html");
+  await p.waitForSelector("canvas");
+  const label = () => p.getAttribute("canvas", "aria-label"), box = await p.locator("canvas").boundingBox();
+  const tap = (x, y) => click(box.x + box.width * x, box.y + box.height * y);
+  ok((await label()).startsWith("Your 2026 wrapped"), name, "opens on the cover");
+  await p.waitForTimeout(2500);
+  ok((await label()).startsWith("Your 2026 wrapped"), name, "waits on the cover");
+  await tap(0.5, 0.6); await p.waitForTimeout(900);
+  ok((await label()).includes("112 hours"), name, "tap starts the story");
+  await p.waitForTimeout(1800); await tap(0.5, 0.42); await p.waitForTimeout(300);
+  ok((await label()).includes("112 hours"), name, "tapping the number does not turn the page");
+  await tap(0.95, 0.5); await p.waitForTimeout(900);
+  ok((await label()).includes("Night Swim"), name, "tapping the edge turns the page");
+  await tap(0.03, 0.5); await p.waitForTimeout(900);
+  ok((await label()).includes("112 hours"), name, "goes back");
+  await p.keyboard.press("ArrowRight"); await p.waitForTimeout(3000);
+  await p.screenshot({ path: `${out}/${name}.png` });
+  await press(".save");
+  await press("text=Picture of this moment");
+  let [d] = await Promise.all([p.waitForEvent("download"), press("text=Save it")]);
+  await d.saveAs(`${out}/${name}-picture.png`);
+  const png = fs.readFileSync(`${out}/${name}-picture.png`);
+  ok(png.readUInt32BE(16) === 1080 && png.readUInt32BE(20) === 1920, name, "picture is 1080 x 1920");
+  await press("text=Back");
+  await press("text=Video of this screen");
+  await p.waitForSelector("text=Save it", { timeout: 120000 });
+  [d] = await Promise.all([p.waitForEvent("download"), press("text=Save it")]);
+  await d.saveAs(`${out}/${name}-video.mp4`);
+  const s = probe(`${out}/${name}-video.mp4`), v = s.find((x) => x.codec_type === "video"), a = s.find((x) => x.codec_type === "audio");
+  ok(v?.codec_name === "h264" && v.width === 1080 && Math.abs(v.duration - 9.2) < 0.1, name, `video is ${v?.width} x ${v?.height}, ${Number(v?.duration).toFixed(1)} s`);
+  ok(name === "firefox" ? !a : a?.codec_name === "aac", name, a ? "video has sound" : "video has no sound (expected in Firefox)");
+  ok(!net.length, name, "nothing touched the internet " + net.slice(0, 2).join(" "));
+  ok(!errors.length, name, "no errors " + errors.slice(0, 2).join(" | "));
+  await p.goto("file://" + out + "/evil/wrapped.html"); await p.waitForSelector("canvas"); await p.waitForTimeout(400);
+  ok(!(await p.evaluate(() => window.HACKED)) && (await p.textContent(".name")).includes("</script>"), name, "code in a title stays text");
+  await p.goto("file://" + at("dist/site/index.html") + link); await p.waitForSelector("canvas", { timeout: 8000 }).catch(() => {});
+  ok((await label().catch(() => "")).startsWith("Your 2026"), name, "the web page opens a link");
+  await p.goto("about:blank"); await p.goto("file://" + at("dist/site/index.html") + "#s=broken"); await p.waitForTimeout(500);
+  ok((await p.textContent("#app")).includes("link is broken"), name, "a broken link gives a clear message");
+  await p.goto("about:blank"); await p.goto("file://" + at("dist/site/index.html")); await p.fill("textarea", "```json\n" + fs.readFileSync(at("examples/music/story.json"), "utf8") + "\n```"); await press("text=Play"); await p.waitForTimeout(700);
+  ok((await label().catch(() => "")).startsWith("Your 2026"), name, "a pasted story plays");
+  await b.close();
+}
+console.log(bad ? `\n${bad} failed.` : "\nAll good.");
+process.exit(bad ? 1 : 0);

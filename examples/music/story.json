@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "title": "Your 2026 wrapped",
+  "locale": "en",
+  "period": { "from": "2026-01-01", "to": "2026-11-30" },
+  "tone": "playful",
+  "music": "year-end-numbers",
+  "facts": [
+    { "id": "hours", "value": 112, "how": "sum of seconds / 3600, rounded", "source": "history.csv" },
+    { "id": "plays", "value": 1955, "how": "number of rows", "source": "history.csv" },
+    { "id": "topNames", "value": ["Night Swim", "Velvet Static", "Lemon Hour", "Slow Orbit", "Neon Garden"], "how": "songs by number of rows, highest five", "source": "history.csv" },
+    { "id": "topPlays", "value": [415, 310, 291, 226, 206], "how": "rows per song, highest five", "source": "history.csv" },
+    { "id": "topArtist", "value": "Tidal Hum", "how": "artist of the first song in topNames", "source": "history.csv" },
+    { "id": "streak", "value": 44, "how": "most days in a row with at least one row", "source": "history.csv" },
+    { "id": "streakFrom", "value": "2026-03-07", "format": "date", "how": "first day of the streak", "source": "history.csv" },
+    { "id": "streakTo", "value": "2026-04-19", "format": "date", "how": "last day of the streak", "source": "history.csv" },
+    { "id": "firstHalf", "value": 1025, "how": "rows in the first 167 of 334 days", "source": "history.csv" },
+    { "id": "secondHalf", "value": 930, "how": "rows in the last 167 of 334 days", "source": "history.csv" },
+    { "id": "peakMonth", "value": "2026-03", "format": "month", "how": "month with the most rows", "source": "history.csv" },
+    { "id": "peakPlays", "value": 316, "how": "rows in peakMonth", "source": "history.csv" },
+    { "id": "run", "value": 31, "how": "most rows of one song right after each other", "source": "history.csv" },
+    { "id": "runSong", "value": "Night Swim", "how": "the song of that run", "source": "history.csv" },
+    { "id": "runDay", "value": "2026-03-14", "format": "date", "how": "the day of that run", "source": "history.csv" }
+  ],
+  "screens": [
+    { "screen": "cover-ribbon", "data": { "title": "Your 2026 wrapped", "subtitle": "Eleven months on repeat. Ready for the replay?", "stamp": "26", "button": "Let's go" } },
+    { "screen": "scale-time", "data": { "intro": "This year you listened", "value": { "fact": "hours" }, "unit": "hours", "measure": "hours" } },
+    { "screen": "top-list-tunnel", "data": { "title": "Your top five", "subtitle": "Most played, on repeat", "badge": "On top", "unit": "plays", "items": [
+      { "label": "{topNames.0}", "value": { "fact": "topPlays", "i": 0 }, "note": "by {topArtist}" },
+      { "label": "{topNames.1}", "value": { "fact": "topPlays", "i": 1 } },
+      { "label": "{topNames.2}", "value": { "fact": "topPlays", "i": 2 } },
+      { "label": "{topNames.3}", "value": { "fact": "topPlays", "i": 3 } },
+      { "label": "{topNames.4}", "value": { "fact": "topPlays", "i": 4 } }
+    ] } },
+    { "screen": "scale-count", "data": { "intro": "You pressed play", "value": { "fact": "plays" }, "unit": "times", "measure": "things" } },
+    { "screen": "number-odometer", "data": { "intro": "Your longest streak", "value": { "fact": "streak" }, "unit": "days", "line": "Music every single day, from {streakFrom} to {streakTo}.", "ticker": "Not one day off" } },
+    { "screen": "versus", "data": { "title": "First or second half", "leftLabel": "First half", "leftValue": { "fact": "firstHalf" }, "rightLabel": "Second half", "rightValue": { "fact": "secondHalf" }, "unit": "plays", "verdict": "The first half wins. {peakMonth} alone had {peakPlays} plays." } },
+    { "screen": "spotlight-ticket", "data": { "intro": "One evening stood out", "title": "{runSong}", "date": "{runDay}", "value": { "fact": "run" }, "unit": "in a row", "line": "The same song, all evening long. We have questions." } },
+    { "screen": "share-poster", "data": { "title": "My 2026", "line": "Same again next year?", "stats": [
+      { "label": "Hours", "value": "{hours}" },
+      { "label": "On repeat", "value": "{topNames.0}" },
+      { "label": "Peak month", "value": "{peakMonth}" },
+      { "label": "Top artist", "value": "{topArtist}" },
+      { "label": "Streak", "value": "{streak} days" }
+    ] } }
+  ]
+}

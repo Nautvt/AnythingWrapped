@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "title": "Your 2026 in numbers",
+  "locale": "en",
+  "period": { "from": "2026-01-01", "to": "2026-11-30" },
+  "tone": "playful",
+  "music": "year-end-numbers",
+  "facts": [
+    { "id": "messages", "value": 22100, "how": "sum of count, kind chat", "source": "year.csv" },
+    { "id": "words", "value": 166089, "how": "sum of amount, kind chat", "source": "year.csv" },
+    { "id": "chatNames", "value": ["Noor", "Sam", "Mila", "Dad", "Jesse"], "how": "people by messages, highest five", "source": "year.csv" },
+    { "id": "chatMessages", "value": [7046, 6215, 5023, 2365, 1372], "how": "messages per person, highest five", "source": "year.csv" },
+    { "id": "listenHours", "value": 329, "how": "sum of amount, kind podcast, / 60, rounded", "source": "year.csv" },
+    { "id": "listenPerMonth", "value": [24.3, 19.2, 27.9, 28.8, 23.7, 25.4, 64.4, 51.6, 26.5, 20.0, 17.6], "format": "decimal", "how": "hours of podcast per month, one decimal", "source": "year.csv" },
+    { "id": "listenPeak", "value": "2026-07", "format": "month", "how": "month with the most hours", "source": "year.csv" },
+    { "id": "km", "value": 2816, "how": "sum of amount, kind ride, rounded", "source": "year.csv" },
+    { "id": "rides", "value": 226, "how": "number of rows, kind ride", "source": "year.csv" },
+    { "id": "stops", "value": ["Utrecht", "Lisbon", "Rome", "Athens", "Utrecht"], "how": "names of kind trip, in order", "source": "year.csv" },
+    { "id": "nights", "value": 18, "how": "sum of count, kind trip", "source": "year.csv" },
+    { "id": "cities", "value": 3, "how": "names of kind trip with at least one night", "source": "year.csv" },
+    { "id": "spentNames", "value": ["Rent", "Groceries", "Travel", "Going out", "Coffee", "Clothes"], "how": "kind bank by amount, highest first", "source": "year.csv" },
+    { "id": "spentShares", "value": [0.5472, 0.2192, 0.0854, 0.0545, 0.0502, 0.0436], "format": "percent", "how": "amount per name / all amounts, kind bank", "source": "year.csv" },
+    { "id": "coffeeMoney", "value": 897.55, "format": "currency:EUR", "how": "sum of amount, bank, Coffee", "source": "year.csv" },
+    { "id": "coffeesPerMonth", "value": [24, 19, 30, 20, 25, 14, 11, 14, 30, 31, 26], "how": "rows per month, bank, Coffee", "source": "year.csv" },
+    { "id": "coffeePeak", "value": "2026-10", "format": "month", "how": "month with the most coffees", "source": "year.csv" }
+  ],
+  "screens": [
+    { "screen": "cover-ribbon", "data": { "title": "Your 2026 in numbers", "subtitle": "Chats, coffee and kilometers, from January to November.", "stamp": "26", "button": "Let's go" } },
+    { "screen": "scale-count", "data": { "intro": "This year you sent", "value": { "fact": "messages" }, "unit": "messages", "measure": "messages" } },
+    { "screen": "scale-text", "data": { "intro": "All of them together", "value": { "fact": "words" }, "unit": "words", "measure": "words" } },
+    { "screen": "ranking-bars", "data": { "title": "Your top five", "subtitle": "Who got the most messages", "badge": "Top five", "unit": "messages", "items": [
+      { "label": "{chatNames.0}", "value": { "fact": "chatMessages", "i": 0 } },
+      { "label": "{chatNames.1}", "value": { "fact": "chatMessages", "i": 1 } },
+      { "label": "{chatNames.2}", "value": { "fact": "chatMessages", "i": 2 } },
+      { "label": "{chatNames.3}", "value": { "fact": "chatMessages", "i": 3 } },
+      { "label": "{chatNames.4}", "value": { "fact": "chatMessages", "i": 4 } }
+    ] } },
+    { "screen": "scale-time", "data": { "intro": "You listened to podcasts for", "value": { "fact": "listenHours" }, "unit": "hours", "measure": "hours" } },
+    { "screen": "series-line", "data": { "intro": "Your ears peaked in", "highlight": "{listenPeak}", "line": "That was also the month of the big trip.", "labels": ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N"], "values": { "fact": "listenPerMonth" }, "unit": "hours" } },
+    { "screen": "scale-distance", "data": { "intro": "On {rides} rides you cycled", "value": { "fact": "km" }, "unit": "kilometers", "measure": "kilometers" } },
+    { "screen": "map-explorer", "data": { "intro": "This summer you went far", "show": "route", "measure": "km", "line": "{cities} cities in {nights} nights.", "places": [
+      { "label": "{stops.0}" },
+      { "label": "{stops.1}" },
+      { "label": "{stops.2}" },
+      { "label": "{stops.3}" },
+      { "label": "{stops.4}" }
+    ] } },
+    { "screen": "share-donut", "data": { "title": "Where it went", "line": "The roof wins. By a lot.", "parts": [
+      { "label": "{spentNames.0}", "value": { "fact": "spentShares", "i": 0 } },
+      { "label": "{spentNames.1}", "value": { "fact": "spentShares", "i": 1 } },
+      { "label": "{spentNames.2}", "value": { "fact": "spentShares", "i": 2 } },
+      { "label": "{spentNames.3}", "value": { "fact": "spentShares", "i": 3 } },
+      { "label": "{spentNames.4}", "value": { "fact": "spentShares", "i": 4 } },
+      { "label": "{spentNames.5}", "value": { "fact": "spentShares", "i": 5 } }
+    ] } },
+    { "screen": "scale-money", "data": { "intro": "This year you spent", "value": { "fact": "coffeeMoney" }, "unit": "on coffee", "measure": "euros" } },
+    { "screen": "series-bars", "data": { "intro": "The most coffee was in", "highlight": "{coffeePeak}", "line": "A cup every single day.", "labels": ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N"], "values": { "fact": "coffeesPerMonth" }, "unit": "cups" } },
+    { "screen": "share-poster", "data": { "title": "My 2026", "line": "Same again next year?", "stats": [
+      { "label": "Messages", "value": "{messages}" },
+      { "label": "Most to", "value": "{chatNames.0}" },
+      { "label": "Podcasts", "value": "{listenHours} hours" },
+      { "label": "Cycled", "value": "{km} km" },
+      { "label": "On coffee", "value": "{coffeeMoney}" }
+    ] } }
+  ]
+}

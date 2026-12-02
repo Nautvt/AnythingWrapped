@@ -1,0 +1,22 @@
+{
+  "name": "anything-wrapped",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Turn any data into an animated, tappable year-in-review story.",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "check": "node tools/check.mjs",
+    "gallery": "node tools/gallery.mjs",
+    "new-screen": "node tools/new-screen.mjs",
+    "test": "node tools/test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "mediabunny": "^1.66.5",
+    "playwright": "^1.65.2",
+    "typescript": "^7.0.2"
+  }
+}

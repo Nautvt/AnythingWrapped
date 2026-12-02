@@ -1,0 +1,17 @@
+node_modules/
+.cache/
+.DS_Store
+src/screens/_registry.ts
+__pycache__/
+
+# Private user data never belongs in this repo
+/work/
+/data/
+/output/
+/story.json
+wrapped*.html
+wrapped*.mp4
+*.csv
+*.xlsx
+*.sqlite
+!examples/**/*.csv
